@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Match the Following</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        padding: 20px;
+    }
+    h2 {
+        text-align: center;
+    }
+    .container {
+        display: flex;
+        justify-content: center;
+        gap: 50px;
+        margin-top: 20px;
+    }
+    .list {
+        background: white;
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        width: 200px;
+    }
+    .item, .target {
+        padding: 10px;
+        margin: 8px 0;
+        background: #e0e0e0;
+        border-radius: 5px;
+        cursor: grab;
+        text-align: center;
+min-height: 40px;
+    }
+    .target {
+        background: #d1ecf1;
+        min-height: 40px;
+    }
+    .target.over {
+        background: #b2ebf2;
+    }
+    .correct {
+        background: #c8e6c9 !important;
+    }
+    .wrong {
+        background: #ffcdd2 !important;
+    }
+.t{
+text-align: center;}
+</style>
+</head>
+<body>
+
+<h2>Match the Following</h2>
+<div class="container">
+    <!-- Left Column -->
+    <div class="list" id="questions">
+        <div class="item" draggable="true" data-match="1">Apple</div>
+        <div class="item" draggable="true" data-match="2">Banana</div>
+        <div class="item" draggable="true" data-match="3">Carrot</div>
+ <div class="item" draggable="true" data-match="4">Apple</div>
+        <div class="item" draggable="true" data-match="5">Banana</div>
+        <div class="item" draggable="true" data-match="6">Carrot</div>
+    </div>
+
+    <!-- Right Column -->
+    <div class="list" id="answers">
+        <div class="target" data-match="3">Vegetable</div>
+        <div class="target" data-match="1">Fruit (Red)</div>
+        <div class="target" data-match="2">Fruit (Yellow)</div>
+<div class="target" data-match="6">Vegetable</div>
+        <div class="target" data-match="4">Fruit (Red)</div>
+        <div class="target" data-match="5">Fruit (Yellow)</div>
+
+    </div>
+</div>
+
+<p class="t" style="font-size: 40px;"><spam style="color: #c8e6c9;">Correct Answer</spam>&emsp;&emsp;<spam style="color: #ffcdd2;">Incorrect Answer</spam></p>
+
+<script>
+let draggedItem = null;
+
+// Drag start
+document.querySelectorAll('.item').forEach(item => {
+    item.addEventListener('dragstart', e => {
+        draggedItem = item;
+        setTimeout(() => item.style.display = 'none', 0);
+    });
+    item.addEventListener('dragend', e => {
+        draggedItem.style.display = 'block';
+        draggedItem = null;
+    });
+});
+
+// Drag over targets
+document.querySelectorAll('.target').forEach(target => {
+    target.addEventListener('dragover', e => {
+        e.preventDefault();
+        target.classList.add('over');
+    });
+    target.addEventListener('dragleave', e => {
+        target.classList.remove('over');
+    });
+    target.addEventListener('drop', e => {
+        target.classList.remove('over');
+        if (!draggedItem) return;
+
+        // Check match
+        if (draggedItem.dataset.match === target.dataset.match) {
+            target.textContent = draggedItem.textContent;
+            target.classList.add('correct');
+            draggedItem.remove();
+        } else {
+            target.classList.add('wrong');
+            setTimeout(() => target.classList.remove('wrong'), 1000);
+        }
+    });
+});
+</script>
+
+</body>
+</html>
+
